@@ -27,9 +27,9 @@ as committed. It plays English draughts (OpenSpiel dialect) through the
 
 ## Local results
 
-Practice trial-0 (kit `grade-local`, process driver): **Elo 1,151**
-(5 wins, 12 draws, 7 losses), wall ~153 s. Full 7-trial mean in
-`02-solusi.md` in the run folder.
+Practice (kit `grade-local`, process driver, 7 trials): **mean Elo 1,208**
+(range 1,167–1,256; 14 wins, 126 draws, 28 losses), wall 125–167 s per
+trial. Full report in `05-solusi-v2.md` in the run folder.
 
 ## Layout
 
