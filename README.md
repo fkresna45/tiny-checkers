@@ -1,0 +1,36 @@
+# Tiny Checkers — original bitboard engine
+
+One file, `main.py` (Python 3.13 standard library only), at most 4,096 bytes
+as committed. It plays English draughts (OpenSpiel dialect) through the
+`MAKEFUN_ENV_URL` protocol (`/game`, `/move`, `/resign`).
+
+## How it works
+
+- **Bitboards**: black/white/kings as 32-bit masks over the 32 dark squares,
+  with precomputed step/jump tables.
+- **Move generation**: recursive multi-jump with mandatory-capture rule,
+  dedup by (from, to, captured); crowning ends a man's jump.
+- **Search**: negamax alpha-beta with iterative deepening to depth 64,
+  a fixed **10,000-node budget per move** (shared across depths, so the
+  trial clock is never blown), a transposition table, killer moves and a
+  history table, and capture-only quiescence.
+- **Evaluation**: the house's own formula — man 100, king 130, advance /
+  centre / edge / back-rank piece-square tables, king centralisation, and
+  a trade term — so the engine values positions the way the ladder does.
+- **Deterministic**: fixed node budget, never clock-based; the only
+  randomness would come from `MAKEFUN_TRIAL_SEED` (none is used). No
+  model calls, no file reads, no imports beyond the standard library.
+
+## Local results
+
+Practice trial-0 (kit `grade-local`, process driver): **Elo 1,151**
+(5 wins, 12 draws, 7 losses), wall ~153 s. Full 7-trial mean in
+`02-solusi.md` in the run folder.
+
+## Layout
+
+- `main.py` — the entry (packed with `makefun compress`; readable source
+  is sent beside the transcript bundle, see `02-solusi.md`).
+- `LICENSE` — MIT.
+- `.makefun/owner.json` — claim file for wallet
+  `689QYdvpKVAqUMeRqanZaE8HbBY4B3SEDDxi5Zi785Dp`.
